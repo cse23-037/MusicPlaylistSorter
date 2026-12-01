@@ -1,0 +1,49 @@
+[
+    {
+        "name": "Afrobeats",
+        "songs": [
+            {
+                "name": "Calm Down",
+                "singer": "Rema",
+                "genre": "Afrobeats"
+            },
+            {
+                "name": "Way Maker",
+                "singer": "Sinach",
+                "genre": "Gospel"
+            }
+        ]
+    },
+    {
+        "name": "Amapiano",
+        "songs": []
+    },
+    {
+        "name": "Gospel Collection",
+        "songs": [
+            {
+                "name": "Way Maker",
+                "singer": "Sinach",
+                "genre": "Gospel"
+            },
+            {
+                "name": "Way Maker",
+                "singer": "Sinach",
+                "genre": "Gospel"
+            },
+            {
+                "name": "Oceans",
+                "singer": "Hillsong",
+                "genre": "Worship"
+            }
+        ]
+    },
+    {
+        "name": "My Music Collection",
+        "songs": []
+    },
+    {
+        "name": "Test 2",
+        "songs": []
+    }
+]

@@ -1,0 +1,13 @@
+# Python virtual environment
+.venv/
+
+# PyCharm settings
+.idea/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Temporary test and system files
+.DS_Store
+Thumbs.db

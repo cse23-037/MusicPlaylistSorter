@@ -18,7 +18,8 @@ def save_playlists(playlists, filename):
             song_data = {
                 "name": song.name,
                 "singer": song.singer,
-                "genre": song.genre
+                "genre": song.genre,
+                "audio_file": song.audio_file
             }
 
             playlist_data["songs"].append(song_data)
@@ -45,9 +46,9 @@ def load_playlists(filename):
             song = Song(
                 song_data["name"],
                 song_data["singer"],
-                song_data["genre"]
+                song_data["genre"],
+                song_data.get("audio_file")
             )
-
             playlist.add_song(song)
 
         playlists.append(playlist)

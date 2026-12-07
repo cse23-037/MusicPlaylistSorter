@@ -1,10 +1,13 @@
 
 import os
 
+import pygame
+
 from authentication import login
 from playlist import Song
 from playlist_manager import PlaylistManager
 from file_handler import save_playlists, load_playlists, export_playlists
+from music_player import MusicPlayer
 
 
 # Define the locations used to store and export playlist data.
@@ -13,6 +16,7 @@ EXPORT_FILE = "data/exported_playlists.txt"
 
 # Create the playlist manager.
 manager = PlaylistManager()
+player = MusicPlayer()
 
 # Load previously saved playlists if a data file exists.
 if os.path.exists(DATA_FILE):
@@ -41,6 +45,7 @@ def display_menu():
     """
     Display the main menu of the Music Playlist Sorter.
     """
+
     print("\n===== MUSIC PLAYLIST SORTER =====")
     print("1. Create a playlist")
     print("2. Display all playlists")
@@ -55,7 +60,11 @@ def display_menu():
     print("11. Shuffle songs")
     print("12. Export playlists to text file")
     print("13. Save playlists")
-    print("14. Exit")
+    print("14. Play a song")
+    print("15. Pause playback")
+    print("16. Resume playback")
+    print("17. Stop playback")
+    print("18. Exit")
 
 
 def main():
@@ -65,7 +74,7 @@ def main():
     while True:
         display_menu()
 
-        choice = input("\nEnter your choice (1-14): ").strip()
+        choice = input("\nEnter your choice (1-18): ").strip()
 
         if choice == "1":
             name = input("Enter playlist name: ").strip()
@@ -108,11 +117,17 @@ def main():
                 song_name = input("Enter the song name: ").strip()
                 singer = input("Enter the singer's name: ").strip()
                 genre = input("Enter the song genre: ").strip()
+                audio_file = input(
+                    "Enter the audio file path (or press Enter to skip): "
+                ).strip()
+
+                if not audio_file:
+                    audio_file = None
 
                 if not song_name or not singer or not genre:
                     print("Song name, singer and genre cannot be empty.")
                 else:
-                    song = Song(song_name, singer, genre)
+                    song = Song(song_name, singer, genre, audio_file)
                     playlist.add_song(song)
 
                     save_data()
@@ -204,17 +219,64 @@ def main():
             export_playlists(manager.playlists, EXPORT_FILE)
             print(f"Playlists exported successfully to {EXPORT_FILE}!")
 
+
         elif choice == "13":
             save_data()
             print("Playlists saved successfully!")
 
         elif choice == "14":
+            playlist_name = input("Enter the playlist name: ").strip()
+            playlist = find_playlist(playlist_name)
+
+            if playlist is None:
+                print("Playlist not found.")
+            elif not playlist.songs:
+                print("This playlist has no songs.")
+            else:
+                playlist.display_songs()
+
+                song_name = input("Enter the song name to play: ").strip()
+
+                selected_song = None
+
+                for song in playlist.songs:
+                    if song.name.lower() == song_name.lower():
+                        selected_song = song
+                        break
+
+                if selected_song is None:
+                    print("Song not found.")
+                elif not selected_song.audio_file:
+                    print("No audio file is assigned to this song.")
+                elif not os.path.exists(selected_song.audio_file):
+                    print("Audio file not found. Check the file path.")
+                else:
+                    try:
+                        player.play_song(selected_song.audio_file)
+                        print(f"Now playing: {selected_song.name}")
+                    except pygame.error as error:
+                        print(f"Unable to play this audio file: {error}")
+
+        elif choice == "15":
+                        player.pause_song()
+                        print("Music paused.")
+
+        elif choice == "16":
+                        player.resume_song()
+                        print("Music resumed.")
+
+        elif choice == "17":
+                        player.stop_song()
+                        print("Music stopped.")
+
+
+        elif choice == "18":
             save_data()
             print("Thank you for using Music Playlist Sorter!")
             break
 
         else:
-            print("Invalid choice. Please enter a number between 1 and 14.")
+            print("Invalid choice. Please enter a number between 1 and 18.")
 
 
 # Start the application only when this file is run directly.

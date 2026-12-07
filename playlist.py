@@ -1,9 +1,11 @@
 
 class Song:
-    def __init__(self, name, singer, genre):
+    def __init__(self, name, singer, genre, audio_file=None):
         self.name = name
         self.singer = singer
         self.genre = genre
+
+        self.audio_file = audio_file
 
     def update_details(self, name, singer, genre):
         self.name = name

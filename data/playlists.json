@@ -5,12 +5,14 @@
             {
                 "name": "Calm Down",
                 "singer": "Rema",
-                "genre": "Afrobeats"
+                "genre": "Afrobeats",
+                "audio_file": null
             },
             {
                 "name": "Way Maker",
                 "singer": "Sinach",
-                "genre": "Gospel"
+                "genre": "Gospel",
+                "audio_file": null
             }
         ]
     },
@@ -24,17 +26,26 @@
             {
                 "name": "Way Maker",
                 "singer": "Sinach",
-                "genre": "Gospel"
+                "genre": "Gospel",
+                "audio_file": null
             },
             {
                 "name": "Way Maker",
                 "singer": "Sinach",
-                "genre": "Gospel"
+                "genre": "Gospel",
+                "audio_file": null
             },
             {
                 "name": "Oceans",
                 "singer": "Hillsong",
-                "genre": "Worship"
+                "genre": "Worship",
+                "audio_file": null
+            },
+            {
+                "name": "Hip Hop 02",
+                "singer": "Miickit",
+                "genre": "Hip Hop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\mixkit-hip-hop-02-738.mp3"
             }
         ]
     },
@@ -45,5 +56,51 @@
     {
         "name": "Test 2",
         "songs": []
+    },
+    {
+        "name": "My Favourites",
+        "songs": [
+            {
+                "name": "Past Life",
+                "singer": "Ariana Grande",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Ariana Grande - past life (lyric visualizer).mp3"
+            },
+            {
+                "name": "Your Man",
+                "singer": "Joji",
+                "genre": "R&B",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Joji - Your Man (Official Video).mp3"
+            },
+            {
+                "name": "Supermarket",
+                "singer": "SAY NOW",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Say Now - Supermarket [Official Audio].mp3"
+            },
+            {
+                "name": "Brick By Brick",
+                "singer": "SAY NOW",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Say Now - Brick By Brick [ Lyrics ].mp3"
+            }
+        ]
+    },
+    {
+        "name": "MJ Classics",
+        "songs": [
+            {
+                "name": "Man in the Mirror",
+                "singer": "Michael Jackson",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Michael Jackson - Man In The Mirror (Official Video).mp3"
+            },
+            {
+                "name": "Human Nature",
+                "singer": "Michael Jackson",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Michael Jackson - Human Nature (Audio).mp3"
+            }
+        ]
     }
 ]

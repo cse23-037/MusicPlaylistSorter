@@ -1,6 +1,5 @@
 
 import os
-
 import pygame
 
 from authentication import login
@@ -14,24 +13,13 @@ from music_player import MusicPlayer
 DATA_FILE = "data/playlists.json"
 EXPORT_FILE = "data/exported_playlists.txt"
 
-# Create the playlist manager.
+# Create the playlist manager and music player.
 manager = PlaylistManager()
 player = MusicPlayer()
 
 # Load previously saved playlists if a data file exists.
 if os.path.exists(DATA_FILE):
     manager.playlists = load_playlists(DATA_FILE)
-
-
-def find_playlist(playlist_name):
-    """
-    Find a playlist using its name, ignoring uppercase and lowercase differences.
-    """
-    for playlist in manager.playlists:
-        if playlist.name.lower() == playlist_name.lower():
-            return playlist
-
-    return None
 
 
 def save_data():
@@ -45,7 +33,6 @@ def display_menu():
     """
     Display the main menu of the Music Playlist Sorter.
     """
-
     print("\n===== MUSIC PLAYLIST SORTER =====")
     print("1. Create a playlist")
     print("2. Display all playlists")
@@ -81,35 +68,32 @@ def main():
 
             if not name:
                 print("Playlist name cannot be empty.")
-            elif find_playlist(name):
+            elif manager.get_playlist(name):
                 print("A playlist with that name already exists.")
             else:
                 manager.create_playlist(name)
                 save_data()
                 print("Playlist created successfully!")
 
-
         elif choice == "2":
-
             manager.display_playlists()
 
-            playlist_name = input("\nEnter a playlist name to view its songs (or press Enter to return): ").strip()
+            playlist_name = input(
+                "\nEnter a playlist name to view its songs "
+                "(or press Enter to return): "
+            ).strip()
 
             if playlist_name:
-
-                playlist = find_playlist(playlist_name)
+                playlist = manager.get_playlist(playlist_name)
 
                 if playlist:
-
                     playlist.display_songs()
-
                 else:
-
                     print("Playlist not found.")
 
         elif choice == "3":
             playlist_name = input("Enter the playlist name: ").strip()
-            playlist = find_playlist(playlist_name)
+            playlist = manager.get_playlist(playlist_name)
 
             if playlist is None:
                 print("Playlist not found. Please check the name.")
@@ -117,6 +101,7 @@ def main():
                 song_name = input("Enter the song name: ").strip()
                 singer = input("Enter the singer's name: ").strip()
                 genre = input("Enter the song genre: ").strip()
+
                 audio_file = input(
                     "Enter the audio file path (or press Enter to skip): "
                 ).strip()
@@ -201,7 +186,9 @@ def main():
             if manager.sort_songs(playlist_name):
                 save_data()
                 print("Songs sorted alphabetically!")
-                find_playlist(playlist_name).display_songs()
+
+                playlist = manager.get_playlist(playlist_name)
+                playlist.display_songs()
             else:
                 print("Playlist not found.")
 
@@ -211,7 +198,9 @@ def main():
             if manager.shuffle_songs(playlist_name):
                 save_data()
                 print("Songs shuffled successfully!")
-                find_playlist(playlist_name).display_songs()
+
+                playlist = manager.get_playlist(playlist_name)
+                playlist.display_songs()
             else:
                 print("Playlist not found.")
 
@@ -219,14 +208,13 @@ def main():
             export_playlists(manager.playlists, EXPORT_FILE)
             print(f"Playlists exported successfully to {EXPORT_FILE}!")
 
-
         elif choice == "13":
             save_data()
             print("Playlists saved successfully!")
 
         elif choice == "14":
             playlist_name = input("Enter the playlist name: ").strip()
-            playlist = find_playlist(playlist_name)
+            playlist = manager.get_playlist(playlist_name)
 
             if playlist is None:
                 print("Playlist not found.")
@@ -258,22 +246,25 @@ def main():
                         print(f"Unable to play this audio file: {error}")
 
         elif choice == "15":
-                        player.pause_song()
-                        print("Music paused.")
+            player.pause_song()
+            print("Music paused.")
 
         elif choice == "16":
-                        player.resume_song()
-                        print("Music resumed.")
+            player.resume_song()
+            print("Music resumed.")
 
         elif choice == "17":
-                        player.stop_song()
-                        print("Music stopped.")
-
+            player.stop_song()
+            print("Music stopped.")
 
         elif choice == "18":
             save_data()
+            player.stop_song()
+            player.close()
             print("Thank you for using Music Playlist Sorter!")
             break
+
+
 
         else:
             print("Invalid choice. Please enter a number between 1 and 18.")

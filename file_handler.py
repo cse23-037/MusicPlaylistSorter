@@ -1,11 +1,20 @@
+
 import json
+import os
+
 from playlist import Song, Playlist
 
 
 def save_playlists(playlists, filename):
     """
-    Save playlists and their songs to a JSON file.
+    Convert playlist objects into JSON data and save them to a file.
     """
+    # Create the destination directory if it does not exist.
+    directory = os.path.dirname(filename)
+
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+
     data = []
 
     for playlist in playlists:
@@ -32,12 +41,18 @@ def save_playlists(playlists, filename):
 
 def load_playlists(filename):
     """
-    Load playlists and their songs from a JSON file.
+    Read playlist data from JSON and reconstruct Playlist and Song objects.
     """
     playlists = []
 
-    with open(filename, "r", encoding="utf-8") as file:
-        data = json.load(file)
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+    except json.JSONDecodeError as error:
+        raise ValueError(
+            f"The playlist data file contains invalid JSON: {filename}"
+        ) from error
 
     for playlist_data in data:
         playlist = Playlist(playlist_data["name"])
@@ -49,16 +64,24 @@ def load_playlists(filename):
                 song_data["genre"],
                 song_data.get("audio_file")
             )
+
             playlist.add_song(song)
 
         playlists.append(playlist)
 
     return playlists
 
+
 def export_playlists(playlists, filename):
     """
     Export playlists and their songs into a readable text file.
     """
+    # Create the destination directory if it does not exist.
+    directory = os.path.dirname(filename)
+
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+
     with open(filename, "w", encoding="utf-8") as file:
 
         for playlist in playlists:

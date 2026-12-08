@@ -24,65 +24,34 @@
         "name": "Gospel Collection",
         "songs": [
             {
-                "name": "Way Maker",
-                "singer": "Sinach",
-                "genre": "Gospel",
-                "audio_file": null
-            },
-            {
-                "name": "Way Maker",
-                "singer": "Sinach",
-                "genre": "Gospel",
-                "audio_file": null
-            },
-            {
                 "name": "Oceans",
                 "singer": "Hillsong",
                 "genre": "Worship",
                 "audio_file": null
             },
             {
-                "name": "Hip Hop 02",
-                "singer": "Miickit",
-                "genre": "Hip Hop",
-                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\mixkit-hip-hop-02-738.mp3"
-            }
-        ]
-    },
-    {
-        "name": "My Music Collection",
-        "songs": []
-    },
-    {
-        "name": "Test 2",
-        "songs": []
-    },
-    {
-        "name": "My Favourites",
-        "songs": [
-            {
-                "name": "Past Life",
-                "singer": "Ariana Grande",
-                "genre": "Pop",
-                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Ariana Grande - past life (lyric visualizer).mp3"
+                "name": "Way Maker",
+                "singer": "Sinach",
+                "genre": "Gospel",
+                "audio_file": null
             },
             {
-                "name": "Your Man",
-                "singer": "Joji",
-                "genre": "R&B",
-                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Joji - Your Man (Official Video).mp3"
+                "name": "Way Maker",
+                "singer": "Songhill",
+                "genre": "Gospel",
+                "audio_file": null
             },
             {
-                "name": "Supermarket",
-                "singer": "SAY NOW",
-                "genre": "Pop",
-                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Say Now - Supermarket [Official Audio].mp3"
+                "name": "Way Maker",
+                "singer": "Sinach",
+                "genre": "Gospel",
+                "audio_file": null
             },
             {
-                "name": "Brick By Brick",
-                "singer": "SAY NOW",
+                "name": "Bow",
+                "singer": "DEE",
                 "genre": "Pop",
-                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Say Now - Brick By Brick [ Lyrics ].mp3"
+                "audio_file": null
             }
         ]
     },
@@ -100,7 +69,69 @@
                 "singer": "Michael Jackson",
                 "genre": "Pop",
                 "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Michael Jackson - Human Nature (Audio).mp3"
+            },
+            {
+                "name": "Chicago",
+                "singer": "MJ",
+                "genre": "Pop",
+                "audio_file": null
             }
         ]
+    },
+    {
+        "name": "MOST PLAYED",
+        "songs": [
+            {
+                "name": "FROM",
+                "singer": "MJ",
+                "genre": "Pop",
+                "audio_file": null
+            }
+        ]
+    },
+    {
+        "name": "My collection",
+        "songs": []
+    },
+    {
+        "name": "MY COLLECTIONS",
+        "songs": []
+    },
+    {
+        "name": "My Favourites",
+        "songs": [
+            {
+                "name": "Past Life",
+                "singer": "Ariana Grande",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Ariana Grande - past life (lyric visualizer).mp3"
+            },
+            {
+                "name": "Supermarket",
+                "singer": "SAY NOW",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Say Now - Supermarket [Official Audio].mp3"
+            },
+            {
+                "name": "Brick By Brick",
+                "singer": "SAY NOW",
+                "genre": "Pop",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Say Now - Brick By Brick [ Lyrics ].mp3"
+            },
+            {
+                "name": "Your Man",
+                "singer": "Joji",
+                "genre": "R&B",
+                "audio_file": "C:\\Users\\chloe\\PycharmProjects\\MusicPlaylistSorter\\music\\Joji - Your Man (Official Video).mp3"
+            }
+        ]
+    },
+    {
+        "name": "My Music Collection",
+        "songs": []
+    },
+    {
+        "name": "Test 2",
+        "songs": []
     }
 ]

@@ -15,17 +15,55 @@ No songs in this playlist.
 
 Playlist: Gospel Collection
 ========================================
-Song: Way Maker
-Singer: Sinach
-Genre: Gospel
-------------------------------
-Song: Way Maker
-Singer: Sinach
-Genre: Gospel
-------------------------------
 Song: Oceans
 Singer: Hillsong
 Genre: Worship
+------------------------------
+Song: Way Maker
+Singer: Sinach
+Genre: Gospel
+------------------------------
+Song: Way Maker
+Singer: Songhill
+Genre: Gospel
+------------------------------
+Song: Way Maker
+Singer: Sinach
+Genre: Gospel
+------------------------------
+
+Playlist: MJ Classics
+========================================
+Song: Man in the Mirror
+Singer: Michael Jackson
+Genre: Pop
+------------------------------
+Song: Human Nature
+Singer: Michael Jackson
+Genre: Pop
+------------------------------
+
+Playlist: My collection
+========================================
+No songs in this playlist.
+
+Playlist: My Favourites
+========================================
+Song: Your Man
+Singer: Joji
+Genre: R&B
+------------------------------
+Song: Supermarket
+Singer: SAY NOW
+Genre: Pop
+------------------------------
+Song: Brick By Brick
+Singer: SAY NOW
+Genre: Pop
+------------------------------
+Song: Past Life
+Singer: Ariana Grande
+Genre: Pop
 ------------------------------
 
 Playlist: My Music Collection

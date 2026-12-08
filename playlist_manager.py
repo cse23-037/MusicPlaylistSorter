@@ -1,4 +1,7 @@
-import random
+
+from playlist import Playlist
+
+
 class PlaylistManager:
     """
     Manages multiple music playlists.
@@ -10,12 +13,20 @@ class PlaylistManager:
         """
         self.playlists = []
 
+    def get_playlist(self, playlist_name):
+        """
+        Find a playlist by name, ignoring uppercase and lowercase differences.
+        """
+        for playlist in self.playlists:
+            if playlist.name.lower() == playlist_name.lower():
+                return playlist
+
+        return None
+
     def create_playlist(self, name):
         """
         Create a new playlist and add it to the collection.
         """
-        from playlist import Playlist
-
         new_playlist = Playlist(name)
         self.playlists.append(new_playlist)
 
@@ -36,10 +47,11 @@ class PlaylistManager:
         """
         Rename an existing playlist.
         """
-        for playlist in self.playlists:
-            if playlist.name.lower() == old_name.lower():
-                playlist.name = new_name
-                return True
+        playlist = self.get_playlist(old_name)
+
+        if playlist:
+            playlist.name = new_name
+            return True
 
         return False
 
@@ -47,10 +59,11 @@ class PlaylistManager:
         """
         Delete a playlist and all songs stored inside it.
         """
-        for playlist in self.playlists:
-            if playlist.name.lower() == name.lower():
-                self.playlists.remove(playlist)
-                return True
+        playlist = self.get_playlist(name)
+
+        if playlist:
+            self.playlists.remove(playlist)
+            return True
 
         return False
 
@@ -62,12 +75,13 @@ class PlaylistManager:
 
     def sort_songs(self, playlist_name):
         """
-        Sort songs alphabetically by their names in a selected playlist.
+        Sort songs alphabetically in a selected playlist.
         """
-        for playlist in self.playlists:
-            if playlist.name.lower() == playlist_name.lower():
-                playlist.songs.sort(key=lambda song: song.name.lower())
-                return True
+        playlist = self.get_playlist(playlist_name)
+
+        if playlist:
+            playlist.sort_songs()
+            return True
 
         return False
 
@@ -75,10 +89,11 @@ class PlaylistManager:
         """
         Shuffle songs randomly within a selected playlist.
         """
-        for playlist in self.playlists:
-            if playlist.name.lower() == playlist_name.lower():
-                random.shuffle(playlist.songs)
-                return True
+        playlist = self.get_playlist(playlist_name)
+
+        if playlist:
+            playlist.shuffle_songs()
+            return True
 
         return False
 
@@ -123,9 +138,10 @@ class PlaylistManager:
         """
         Remove a specific song from a selected playlist.
         """
-        for playlist in self.playlists:
-            if playlist.name.lower() == playlist_name.lower():
-                return playlist.remove_song(song_name)
+        playlist = self.get_playlist(playlist_name)
+
+        if playlist:
+            return playlist.remove_song(song_name)
 
         return False
 
@@ -133,11 +149,12 @@ class PlaylistManager:
         """
         Edit the details of a song in a selected playlist.
         """
-        for playlist in self.playlists:
-            if playlist.name.lower() == playlist_name.lower():
-                for song in playlist.songs:
-                    if song.name.lower() == old_song_name.lower():
-                        song.update_details(new_name, new_singer, new_genre)
-                        return True
+        playlist = self.get_playlist(playlist_name)
+
+        if playlist:
+            for song in playlist.songs:
+                if song.name.lower() == old_song_name.lower():
+                    song.update_details(new_name, new_singer, new_genre)
+                    return True
 
         return False
